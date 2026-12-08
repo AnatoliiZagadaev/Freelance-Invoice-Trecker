@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Freelance-Invoice-Trecker/freelance-invoice-trecker.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+</Solution>
