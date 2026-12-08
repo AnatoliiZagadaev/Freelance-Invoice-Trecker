@@ -36,8 +36,8 @@ export const InvoiceCard: React.FC<InvoiceCardProps> = ({
 
   return (
     <div className="flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md sm:flex-row sm:items-center">
-      {/* Ліва частина: Номер, клієнт, мета-інфо */}
-      <div className="space-y-1">
+      {/* Left side: Number, client, meta-info */}
+      <div className="space-y-1 text-left ">
         <div className="flex flex-wrap items-center gap-2.5">
           <span className="font-mono text-sm font-semibold text-indigo-600">
             {invoice.invoiceNumber}
@@ -58,9 +58,9 @@ export const InvoiceCard: React.FC<InvoiceCardProps> = ({
         </h3>
 
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
-          <span>До сплати: {invoice.dueDate}</span>
+          <span>Amount due: {invoice.dueDate}</span>
           <span>•</span>
-          <span>Позицій: {invoice.items.length}</span>
+          <span>Positions: {invoice.items.length}</span>
           <span>•</span>
           <span className="text-slate-400">{invoice.clientEmail}</span>
         </div>

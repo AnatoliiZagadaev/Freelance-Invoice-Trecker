@@ -51,14 +51,14 @@ export const InvoiceFilters: React.FC<InvoiceFiltersProps> = ({
           type="text"
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
-          placeholder="Пошук клієнта або INV-..."
+          placeholder="Search by client or INV-..."
           className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
         />
         {searchQuery && (
           <button
             onClick={() => onSearchChange('')}
             className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-600"
-            aria-label="Очистити пошук"
+            aria-label="Clear search"
           >
             ✕
           </button>

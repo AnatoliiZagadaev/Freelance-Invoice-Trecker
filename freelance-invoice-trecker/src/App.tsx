@@ -61,7 +61,7 @@ export function App() {
           {/* Кнопка-заглушка для Спринту 2 */}
           <button
             disabled
-            title="Буде реалізовано у Спринті 2"
+            title="Will be implemented in Sprint 2"
             className="cursor-not-allowed rounded-lg bg-indigo-600/50 px-4 py-2 text-sm font-medium text-white"
           >
             + New Invoice (Sprint 2)
