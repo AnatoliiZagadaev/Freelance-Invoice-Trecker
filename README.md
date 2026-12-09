@@ -54,7 +54,7 @@ src/
 
 - **React 18+** (Component Composition, Hooks)
 - **TypeScript** (Strict interfaces, union types, and generics)
-- **Vite** (Fast development & bundling)<img width="826" height="957" alt="Invoice" src="https://github.com/user-attachments/assets/d559541d-88f4-4fec-aa60-1e0235c0667c" />
+- **Vite** (Fast development & bundling)
 
 - **CSS3** (Custom responsive SaaS-inspired styling)
 
