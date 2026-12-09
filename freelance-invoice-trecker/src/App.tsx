@@ -1,14 +1,23 @@
+import './App.css';
 import { useMemo, useState } from 'react';
 import { mockInvoices } from './data/mockInvoices';
-import type { Invoice } from './types/invoice';
+import type{ Invoice } from './types/invoice';
+import { useLocalStorage } from './hooks/useLocalStorage';
 import { SummaryCards } from './components/SummaryCards';
-import { type FilterStatus, InvoiceFilters } from './components/InvoiceFilters';
+import {  type FilterStatus, InvoiceFilters } from './components/InvoiceFilters';
 import { InvoiceList } from './components/InvoiceList';
-import './App.css'; 
+import { CreateInvoiceModal } from './components/invoice-form/createInvoiceModal';
+
+const STORAGE_KEY = 'invox_invoices_v1';
+
 export function App() {
-  const [invoices, setInvoices] = useState<Invoice[]>(mockInvoices);
+  const [invoices, setInvoices] = useLocalStorage<Invoice[]>(
+    STORAGE_KEY,
+    mockInvoices
+  );
   const [statusFilter, setStatusFilter] = useState<FilterStatus>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 
   // Фільтрація за статусом та пошуком
   const filteredInvoices = useMemo(() => {
@@ -27,6 +36,11 @@ export function App() {
     });
   }, [invoices, statusFilter, searchQuery]);
 
+  // Додавання нового інвойсу на початок списку
+  const handleCreateInvoice = (newInvoice: Invoice) => {
+    setInvoices((prev) => [newInvoice, ...prev]);
+  };
+
   // Зміна статусу на Paid
   const handleMarkAsPaid = (id: string) => {
     setInvoices((prev) =>
@@ -39,13 +53,20 @@ export function App() {
     setInvoices((prev) => prev.filter((inv) => inv.id !== id));
   };
 
+  // Скидання до демо-даних
+  const handleResetDemoData = () => {
+    setInvoices(mockInvoices);
+    setStatusFilter('all');
+    setSearchQuery('');
+  };
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
         {/* Шапка */}
-        <header className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <header className="mb-8 flex flex-col justify-between gap-4 text-left sm:flex-row sm:items-center">
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2.5">
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 font-bold text-white">
                 I
               </span>
@@ -54,17 +75,16 @@ export function App() {
               </h1>
             </div>
             <p className="mt-1 text-sm text-slate-500">
-             Tracking of client invoices and payment monitoring (EU VAT)
+              Client invoice tracking & payment control (EU VAT)
             </p>
           </div>
 
-          {/* Кнопка-заглушка для Спринту 2 */}
           <button
-            disabled
-            title="Will be implemented in Sprint 2"
-            className="cursor-not-allowed rounded-lg bg-indigo-600/50 px-4 py-2 text-sm font-medium text-white"
+            type="button"
+            onClick={() => setIsModalOpen(true)}
+            className="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
           >
-            + New Invoice (Sprint 2)
+            + New Invoice
           </button>
         </header>
 
@@ -85,7 +105,27 @@ export function App() {
           onMarkAsPaid={handleMarkAsPaid}
           onDelete={handleDeleteInvoice}
         />
+
+        {/* Футер із кнопкою скидання демо-даних */}
+        <footer className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-slate-200 pt-6 text-xs text-slate-400 sm:flex-row">
+          <p>Invox • Freelance Invoice & VAT Tracker</p>
+          <button
+            type="button"
+            onClick={handleResetDemoData}
+            className="rounded-md border border-slate-200 bg-white px-3 py-1.5 font-medium text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900"
+          >
+            Reset Demo Data
+          </button>
+        </footer>
       </div>
+
+      {/* Модальне вікно створення інвойсу */}
+      <CreateInvoiceModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        onCreate={handleCreateInvoice}
+        existingInvoices={invoices}
+      />
     </div>
   );
 }
