@@ -66,7 +66,7 @@ export const InvoiceCard: React.FC<InvoiceCardProps> = ({
         </div>
       </div>
 
-      {/* Права частина: Сума та кнопки дій */}
+      {/* Right side: Total and action buttons */}
       <div className="flex items-center justify-between gap-4 border-t border-slate-100 pt-3 sm:justify-end sm:border-t-0 sm:pt-0">
         <div className="text-left sm:text-right">
           <p className="text-lg font-bold text-slate-900">

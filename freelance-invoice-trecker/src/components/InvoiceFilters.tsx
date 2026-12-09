@@ -25,7 +25,7 @@ export const InvoiceFilters: React.FC<InvoiceFiltersProps> = ({
 }) => {
   return (
     <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-      {/* Вкладки статусів */}
+      {/* Status tabs */}
       <div className="flex flex-wrap gap-1 rounded-lg bg-slate-200/70 p-1">
         {TABS.map((tab) => {
           const isActive = statusFilter === tab.value;
@@ -45,7 +45,7 @@ export const InvoiceFilters: React.FC<InvoiceFiltersProps> = ({
         })}
       </div>
 
-      {/* Пошук */}
+      {/* Search */}
       <div className="relative w-full sm:w-72">
         <input
           type="text"

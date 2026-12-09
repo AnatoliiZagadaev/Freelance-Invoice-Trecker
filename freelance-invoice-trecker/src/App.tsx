@@ -6,7 +6,7 @@ import { useLocalStorage } from './hooks/useLocalStorage';
 import { SummaryCards } from './components/SummaryCards';
 import {  type FilterStatus, InvoiceFilters } from './components/InvoiceFilters';
 import { InvoiceList } from './components/InvoiceList';
-import { CreateInvoiceModal } from './components/invoice-form/createInvoiceModal';
+import { CreateInvoiceModal } from './components/invoice-form/CreateInvoiceModal';
 
 const STORAGE_KEY = 'invox_invoices_v1';
 
